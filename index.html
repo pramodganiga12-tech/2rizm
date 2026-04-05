@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoyaGenie – India's Most Magical Travel Experience</title>
+<meta name="description" content="VoyaGenie - Discover India's most breathtaking destinations. Book hotels, tour packages, flights and create unforgettable memories.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-dark: #8B6914;
+  --deep: #0A0A14;
+  --deep2: #12121F;
+  --deep3: #1A1A2E;
+  --surface: #1E1E35;
+  --surface2: #252540;
+  --text: #F0EAD6;
+  --text-muted: #9B92A8;
+  --accent: #FF6B6B;
+  --teal: #2ECEC2;
+  --radius: 16px;
+  --shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--deep);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--deep2);}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;transition:all .4s;backdrop-filter:blur(0px);}
+nav.scrolled{background:rgba(10,10,20,0.95);backdrop-filter:blur(20px);padding:12px 5%;border-bottom:1px solid rgba(201,168,76,0.15);}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--gold);text-decoration:none;letter-spacing:-1px;}
+.nav-logo span{color:var(--text);font-style:italic;}
+.nav-links{display:flex;gap:32px;list-style:none;align-items:center;}
+.nav-links a{color:var(--text-muted);text-decoration:none;font-size:.88rem;font-weight:500;letter-spacing:.5px;transition:color .3s;text-transform:uppercase;}
+.nav-links a:hover{color:var(--gold);}
+.nav-cta{background:var(--gold);color:var(--deep);padding:10px 24px;border-radius:50px;font-weight:600;font-size:.85rem;text-decoration:none;transition:all .3s;letter-spacing:.5px;}
+.nav-cta:hover{background:var(--gold-light);transform:translateY(-1px);box-shadow:0 8px 25px rgba(201,168,76,.35);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px;}
+.hamburger span{width:24px;height:2px;background:var(--text);border-radius:2px;transition:all .3s;}
+
+/* HERO */
+.hero{height:100vh;min-height:700px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0A0A14 0%,#1a0a2e 40%,#0a1a2e 100%);}
+.hero-particles{position:absolute;inset:0;overflow:hidden;}
+.particle{position:absolute;width:2px;height:2px;background:var(--gold);border-radius:50%;animation:float linear infinite;opacity:0;}
+@keyframes float{0%{transform:translateY(100vh) translateX(0);opacity:0;}10%{opacity:.6;}90%{opacity:.6;}100%{transform:translateY(-100px) translateX(100px);opacity:0;}}
+.hero-overlay{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 100%,rgba(201,168,76,.08) 0%,transparent 70%);}
+.hero-content{position:relative;z-index:2;text-align:center;padding:20px;max-width:900px;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.3);padding:8px 20px;border-radius:50px;font-size:.8rem;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:24px;animation:fadeUp .8s .2s both;}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(3rem,8vw,7rem);font-weight:900;line-height:1.0;margin-bottom:12px;animation:fadeUp .8s .4s both;}
+.hero-title .line2{font-style:italic;color:var(--gold);}
+.hero-sub{font-family:'Cormorant Garamond',serif;font-size:clamp(1.1rem,2.5vw,1.6rem);color:var(--text-muted);font-weight:300;margin-bottom:40px;animation:fadeUp .8s .6s both;font-style:italic;}
+.hero-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;animation:fadeUp .8s .8s both;}
+.btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--deep);padding:16px 40px;border-radius:50px;font-weight:700;font-size:1rem;text-decoration:none;transition:all .3s;letter-spacing:.5px;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(201,168,76,.4);}
+.btn-outline{background:transparent;color:var(--text);padding:16px 40px;border-radius:50px;font-weight:600;font-size:1rem;text-decoration:none;transition:all .3s;border:1.5px solid rgba(255,255,255,.3);cursor:pointer;display:inline-flex;align-items:center;gap:8px;}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px);}
+.hero-stats{display:flex;gap:48px;justify-content:center;margin-top:60px;animation:fadeUp .8s 1s both;}
+.stat{text-align:center;}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:var(--gold);}
+.stat-label{font-size:.78rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-top:2px;}
+.hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);animation:bounce 2s infinite;}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(-8px);}}
+.scroll-dot{width:26px;height:40px;border:2px solid rgba(201,168,76,.5);border-radius:13px;display:flex;align-items:flex-start;justify-content:center;padding-top:6px;}
+.scroll-dot::after{content:'';width:4px;height:8px;background:var(--gold);border-radius:2px;animation:scrollDot 1.5s infinite;}
+@keyframes scrollDot{0%,100%{transform:translateY(0);opacity:1;}100%{transform:translateY(12px);opacity:0;}}
+
+/* SEARCH BAR */
+.search-section{padding:0 5%;margin-top:-60px;position:relative;z-index:10;}
+.search-card{background:rgba(30,30,53,0.95);backdrop-filter:blur(20px);border:1px solid rgba(201,168,76,.2);border-radius:24px;padding:32px;box-shadow:var(--shadow);}
+.search-tabs{display:flex;gap:4px;margin-bottom:28px;background:var(--deep2);border-radius:50px;padding:4px;width:fit-content;}
+.search-tab{padding:10px 24px;border-radius:50px;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .3s;color:var(--text-muted);border:none;background:transparent;letter-spacing:.3px;}
+.search-tab.active{background:var(--gold);color:var(--deep);}
+.search-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;align-items:end;}
+.form-group{display:flex;flex-direction:column;gap:6px;}
+.form-group label{font-size:.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.8px;font-weight:600;}
+.form-input{background:var(--deep2);border:1.5px solid rgba(255,255,255,.1);border-radius:12px;padding:14px 16px;color:var(--text);font-size:.92rem;font-family:'DM Sans',sans-serif;transition:border-color .3s;outline:none;width:100%;}
+.form-input:focus{border-color:var(--gold);}
+.form-input::placeholder{color:var(--text-muted);}
+.search-btn{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--deep);border:none;border-radius:12px;padding:14px 28px;font-weight:700;font-size:.95rem;cursor:pointer;transition:all .3s;display:flex;align-items:center;gap:8px;white-space:nowrap;}
+.search-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(201,168,76,.35);}
+
+/* SECTIONS */
+section{padding:100px 5%;}
+.section-header{text-align:center;margin-bottom:60px;}
+.section-tag{display:inline-block;font-size:.75rem;color:var(--gold);text-transform:uppercase;letter-spacing:2px;font-weight:600;margin-bottom:12px;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:900;margin-bottom:16px;line-height:1.15;}
+.section-title em{font-style:italic;color:var(--gold);}
+.section-desc{color:var(--text-muted);font-size:1.05rem;max-width:560px;margin:0 auto;line-height:1.7;}
+
+/* DESTINATIONS */
+.destinations-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;}
+.dest-card{border-radius:var(--radius);overflow:hidden;position:relative;cursor:pointer;transition:transform .4s;aspect-ratio:3/4;background:var(--surface);}
+.dest-card:hover{transform:translateY(-8px);}
+.dest-card.large{grid-row:span 2;aspect-ratio:auto;}
+.dest-img{width:100%;height:100%;object-fit:cover;transition:transform .6s;}
+.dest-card:hover .dest-img{transform:scale(1.08);}
+.dest-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.2) 50%,transparent 100%);}
+.dest-info{position:absolute;bottom:0;left:0;right:0;padding:28px;}
+.dest-tag{font-size:.72rem;color:var(--gold);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:6px;}
+.dest-name{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;margin-bottom:4px;}
+.dest-count{font-size:.85rem;color:rgba(255,255,255,.7);}
+.dest-arrow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);background:var(--gold);width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .4s;font-size:1.2rem;}
+.dest-card:hover .dest-arrow{transform:translate(-50%,-50%) scale(1);}
+
+/* PACKAGES */
+.packages-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:28px;}
+.pkg-card{background:var(--surface);border-radius:var(--radius);overflow:hidden;transition:all .4s;border:1px solid transparent;}
+.pkg-card:hover{transform:translateY(-6px);border-color:rgba(201,168,76,.3);box-shadow:0 20px 50px rgba(0,0,0,.4);}
+.pkg-img-wrap{position:relative;height:220px;overflow:hidden;}
+.pkg-img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.pkg-card:hover .pkg-img{transform:scale(1.06);}
+.pkg-badge{position:absolute;top:14px;left:14px;background:var(--gold);color:var(--deep);padding:5px 14px;border-radius:50px;font-size:.75rem;font-weight:700;letter-spacing:.5px;}
+.pkg-badge.intl{background:var(--teal);color:var(--deep);}
+.pkg-fav{position:absolute;top:14px;right:14px;background:rgba(0,0,0,.5);backdrop-filter:blur(10px);width:36px;height:36px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all .3s;}
+.pkg-fav:hover,.pkg-fav.active{background:var(--accent);}
+.pkg-body{padding:24px;}
+.pkg-location{font-size:.78rem;color:var(--gold);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.pkg-title{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;margin-bottom:12px;line-height:1.3;}
+.pkg-meta{display:flex;gap:20px;margin-bottom:16px;}
+.pkg-meta-item{display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--text-muted);}
+.pkg-itinerary{margin-bottom:16px;}
+.pkg-itinerary-title{font-size:.78rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px;}
+.pkg-days{display:flex;gap:6px;flex-wrap:wrap;}
+.pkg-day{background:var(--deep2);border-radius:8px;padding:4px 10px;font-size:.76rem;color:var(--text-muted);cursor:pointer;transition:all .3s;}
+.pkg-day:hover{background:rgba(201,168,76,.15);color:var(--gold);}
+.pkg-footer{display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid rgba(255,255,255,.08);}
+.pkg-price{display:flex;flex-direction:column;}
+.pkg-price-from{font-size:.72rem;color:var(--text-muted);}
+.pkg-price-amount{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;color:var(--gold);}
+.pkg-price-per{font-size:.72rem;color:var(--text-muted);}
+.stars{color:var(--gold);font-size:.85rem;letter-spacing:1px;}
+
+/* FILTERS */
+.filters-bar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:40px;padding:20px;background:var(--surface);border-radius:var(--radius);border:1px solid rgba(255,255,255,.08);}
+.filter-group{display:flex;flex-direction:column;gap:6px;flex:1;min-width:150px;}
+.filter-group label{font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.8px;font-weight:600;}
+.filter-select{background:var(--deep2);border:1.5px solid rgba(255,255,255,.1);border-radius:10px;padding:10px 14px;color:var(--text);font-size:.87rem;font-family:'DM Sans',sans-serif;outline:none;cursor:pointer;transition:border-color .3s;}
+.filter-select:focus{border-color:var(--gold);}
+.filter-range{width:100%;accent-color:var(--gold);}
+.price-display{font-size:.82rem;color:var(--gold);font-weight:600;margin-top:4px;}
+
+/* HOTELS */
+.hotels-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px;}
+.hotel-card{background:var(--surface);border-radius:var(--radius);overflow:hidden;transition:all .4s;border:1px solid transparent;}
+.hotel-card:hover{transform:translateY(-6px);border-color:rgba(201,168,76,.3);box-shadow:0 20px 50px rgba(0,0,0,.4);}
+.hotel-img-wrap{position:relative;height:200px;overflow:hidden;}
+.hotel-img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.hotel-card:hover .hotel-img{transform:scale(1.06);}
+.hotel-rating-badge{position:absolute;top:14px;right:14px;background:var(--gold);color:var(--deep);padding:5px 12px;border-radius:8px;font-size:.8rem;font-weight:700;display:flex;align-items:center;gap:4px;}
+.hotel-body{padding:22px;}
+.hotel-category{font-size:.72rem;color:var(--teal);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:6px;}
+.hotel-name{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;margin-bottom:8px;}
+.hotel-location{font-size:.83rem;color:var(--text-muted);display:flex;align-items:center;gap:5px;margin-bottom:12px;}
+.hotel-amenities{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+.amenity{background:var(--deep2);border-radius:8px;padding:4px 10px;font-size:.74rem;color:var(--text-muted);}
+.hotel-footer{display:flex;align-items:center;justify-content:space-between;}
+.hotel-price .amount{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--gold);}
+.hotel-price .per{font-size:.75rem;color:var(--text-muted);}
+.hotel-reviews{text-align:right;}
+.review-count{font-size:.75rem;color:var(--text-muted);}
+
+/* GALLERY MARQUEE */
+.marquee-section{padding:60px 0;overflow:hidden;}
+.marquee-track{display:flex;gap:16px;animation:marquee 30s linear infinite;}
+.marquee-track:hover{animation-play-state:paused;}
+@keyframes marquee{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}.marquee-img{width:280px;height:180px;object-fit:cover;border-radius:12px;flex-shrink:0;}
+
+/* WHY US */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;}
+.why-card{background:var(--surface);border-radius:var(--radius);padding:36px 28px;text-align:center;transition:all .4s;border:1px solid transparent;position:relative;overflow:hidden;}
+.why-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,168,76,.05),transparent);opacity:0;transition:opacity .4s;}
+.why-card:hover::before{opacity:1;}
+.why-card:hover{transform:translateY(-6px);border-color:rgba(201,168,76,.25);}
+.why-icon{font-size:2.5rem;margin-bottom:18px;display:block;}
+.why-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin-bottom:10px;}
+.why-desc{font-size:.88rem;color:var(--text-muted);line-height:1.7;}
+
+/* BLOG */
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px;}
+.blog-card{background:var(--surface);border-radius:var(--radius);overflow:hidden;transition:all .4s;cursor:pointer;}
+.blog-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,.4);}
+.blog-img{width:100%;height:200px;object-fit:cover;transition:transform .5s;}
+.blog-card:hover .blog-img{transform:scale(1.06);}
+.blog-body{padding:22px;}
+.blog-tag{font-size:.72rem;color:var(--gold);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:8px;}
+.blog-title{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;margin-bottom:10px;line-height:1.4;}
+.blog-excerpt{font-size:.85rem;color:var(--text-muted);line-height:1.65;margin-bottom:14px;}
+.blog-meta{display:flex;align-items:center;justify-content:space-between;font-size:.78rem;color:var(--text-muted);}
+.read-more{color:var(--gold);font-weight:600;text-decoration:none;}
+
+/* TESTIMONIALS */
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;}
+.testi-card{background:var(--surface);border-radius:var(--radius);padding:32px;border:1px solid rgba(255,255,255,.06);transition:all .4s;}
+.testi-card:hover{border-color:rgba(201,168,76,.2);transform:translateY(-4px);}
+.testi-stars{color:var(--gold);font-size:1rem;margin-bottom:16px;letter-spacing:2px;}
+.testi-text{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic;color:var(--text);line-height:1.7;margin-bottom:20px;}
+.testi-author{display:flex;align-items:center;gap:12px;}
+.testi-avatar{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);object-fit:cover;background:var(--deep2);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.testi-name{font-weight:600;font-size:.92rem;}
+.testi-trip{font-size:.78rem;color:var(--text-muted);}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.about-images{position:relative;height:500px;}
+.about-img1{position:absolute;width:75%;height:380px;object-fit:cover;border-radius:var(--radius);top:0;left:0;}
+.about-img2{position:absolute;width:60%;height:260px;object-fit:cover;border-radius:var(--radius);bottom:0;right:0;border:4px solid var(--deep);}
+.about-badge{position:absolute;top:50%;right:-20px;transform:translateY(-50%);background:var(--gold);color:var(--deep);border-radius:var(--radius);padding:20px;text-align:center;width:130px;}
+.about-badge-num{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;}
+.about-badge-text{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;line-height:1.3;}
+.about-content .section-header{text-align:left;}
+.about-content .section-header .section-desc{margin:0;max-width:none;}
+.mission-vision{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:32px 0;}
+.mv-card{background:var(--surface2);border-radius:12px;padding:20px;}
+.mv-icon{font-size:1.5rem;margin-bottom:8px;}
+.mv-title{font-weight:700;margin-bottom:6px;font-size:.95rem;}
+.mv-text{font-size:.83rem;color:var(--text-muted);line-height:1.65;}
+
+/* PAYMENT */
+.payment-section{background:var(--deep3);}
+.payment-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.payment-methods{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px;}
+.payment-method{background:var(--surface);border-radius:12px;padding:20px;text-align:center;transition:all .3s;border:1px solid transparent;}
+.payment-method:hover{border-color:var(--gold);transform:translateY(-3px);}
+.payment-icon{font-size:2rem;margin-bottom:8px;display:block;}
+.payment-name{font-size:.8rem;font-weight:600;color:var(--text-muted);}
+.security-badges{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;}
+.sec-badge{display:flex;align-items:center;gap:8px;background:rgba(46,206,194,.1);border:1px solid rgba(46,206,194,.2);padding:8px 16px;border-radius:50px;font-size:.78rem;color:var(--teal);}
+
+/* LOGIN/SIGNUP MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(10px);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.active{display:flex;}
+.modal{background:var(--surface);border-radius:24px;width:100%;max-width:440px;padding:40px;position:relative;border:1px solid rgba(201,168,76,.2);animation:modalIn .4s both;}
+@keyframes modalIn{from{transform:translateY(30px) scale(.96);opacity:0;}to{transform:none;opacity:1;}}
+.modal-close{position:absolute;top:16px;right:16px;background:var(--deep2);border:none;width:36px;height:36px;border-radius:50%;cursor:pointer;color:var(--text);font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:all .3s;}
+.modal-close:hover{background:var(--accent);color:white;}
+.modal-logo{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:var(--gold);text-align:center;margin-bottom:4px;}
+.modal-subtitle{text-align:center;color:var(--text-muted);font-size:.9rem;margin-bottom:28px;}
+.modal-tabs{display:flex;background:var(--deep2);border-radius:12px;padding:4px;margin-bottom:24px;}
+.modal-tab{flex:1;padding:10px;text-align:center;border-radius:8px;cursor:pointer;font-size:.88rem;font-weight:600;transition:all .3s;color:var(--text-muted);border:none;background:transparent;}
+.modal-tab.active{background:var(--gold);color:var(--deep);}
+.modal-form{display:flex;flex-direction:column;gap:14px;}
+.modal-input{background:var(--deep2);border:1.5px solid rgba(255,255,255,.1);border-radius:12px;padding:14px 16px;color:var(--text);font-size:.92rem;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .3s;width:100%;}
+.modal-input:focus{border-color:var(--gold);}
+.modal-input::placeholder{color:var(--text-muted);}
+.modal-btn{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--deep);border:none;border-radius:12px;padding:14px;font-weight:700;font-size:1rem;cursor:pointer;transition:all .3s;width:100%;margin-top:6px;}
+.modal-btn:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(201,168,76,.35);}
+.modal-divider{text-align:center;color:var(--text-muted);font-size:.82rem;position:relative;margin:4px 0;}
+.modal-divider::before,.modal-divider::after{content:'';position:absolute;top:50%;width:40%;height:1px;background:rgba(255,255,255,.1);}
+.modal-divider::before{left:0;}.modal-divider::after{right:0;}
+.social-login{display:flex;gap:12px;}
+.social-btn{flex:1;padding:12px;border:1.5px solid rgba(255,255,255,.15);border-radius:12px;background:transparent;color:var(--text);font-size:.85rem;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:8px;font-family:'DM Sans',sans-serif;}
+.social-btn:hover{border-color:var(--gold);}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:60px;}
+.contact-info{display:flex;flex-direction:column;gap:32px;}
+.contact-item{display:flex;gap:18px;}
+.contact-icon{width:52px;height:52px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}
+.contact-label{font-size:.78rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px;}
+.contact-value{font-weight:600;}
+.contact-form{background:var(--surface);border-radius:var(--radius);padding:36px;border:1px solid rgba(255,255,255,.08);}
+.contact-form h3{font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:24px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.contact-input{background:var(--deep2);border:1.5px solid rgba(255,255,255,.1);border-radius:12px;padding:14px 16px;color:var(--text);font-size:.92rem;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .3s;width:100%;}
+.contact-input:focus{border-color:var(--gold);}
+.contact-input::placeholder{color:var(--text-muted);}
+textarea.contact-input{resize:vertical;min-height:120px;}
+
+/* CHATBOT */
+.chat-bubble{position:fixed;bottom:28px;right:28px;z-index:900;}
+.chat-btn{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));border:none;cursor:pointer;font-size:1.6rem;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(201,168,76,.4);transition:all .3s;position:relative;}
+.chat-btn:hover{transform:scale(1.1);}
+.chat-dot{position:absolute;top:4px;right:4px;width:12px;height:12px;background:var(--teal);border-radius:50%;border:2px solid var(--deep);animation:pulse 1.5s infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.3);}}
+.chat-window{position:absolute;bottom:74px;right:0;width:320px;background:var(--surface);border-radius:20px;border:1px solid rgba(201,168,76,.2);overflow:hidden;display:none;flex-direction:column;box-shadow:var(--shadow);}
+.chat-window.open{display:flex;}
+.chat-header{background:linear-gradient(135deg,var(--gold-dark),var(--gold));padding:16px 20px;display:flex;align-items:center;gap:12px;}
+.chat-avatar{width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;font-size:1.2rem;}
+.chat-header-info{flex:1;}
+.chat-header-name{font-weight:700;font-size:.92rem;color:var(--deep);}
+.chat-header-status{font-size:.72rem;color:rgba(10,10,20,.7);}
+.chat-messages{padding:16px;display:flex;flex-direction:column;gap:10px;height:240px;overflow-y:auto;}
+.chat-msg{max-width:80%;padding:10px 14px;border-radius:12px;font-size:.83rem;line-height:1.5;}
+.chat-msg.bot{background:var(--deep2);align-self:flex-start;border-bottom-left-radius:4px;}
+.chat-msg.user{background:var(--gold);color:var(--deep);align-self:flex-end;border-bottom-right-radius:4px;font-weight:500;}
+.chat-input-row{padding:12px 16px;border-top:1px solid rgba(255,255,255,.08);display:flex;gap:8px;}
+.chat-input{flex:1;background:var(--deep2);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px 14px;color:var(--text);font-size:.83rem;font-family:'DM Sans',sans-serif;outline:none;}
+.chat-send{background:var(--gold);color:var(--deep);border:none;border-radius:10px;width:36px;height:36px;cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;transition:all .3s;}
+.chat-send:hover{background:var(--gold-light);}
+
+/* NEWSLETTER */
+.newsletter-section{background:linear-gradient(135deg,rgba(201,168,76,.08),rgba(46,206,194,.05));border-top:1px solid rgba(201,168,76,.15);border-bottom:1px solid rgba(201,168,76,.15);}
+.newsletter-inner{display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap;}
+.newsletter-text h2{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;margin-bottom:8px;}
+.newsletter-text p{color:var(--text-muted);}
+.newsletter-form{display:flex;gap:12px;flex-wrap:wrap;}
+.newsletter-input{background:var(--surface);border:1.5px solid rgba(255,255,255,.1);border-radius:50px;padding:14px 24px;color:var(--text);font-size:.92rem;font-family:'DM Sans',sans-serif;outline:none;min-width:280px;transition:border-color .3s;}
+.newsletter-input:focus{border-color:var(--gold);}
+
+/* COUPON */
+.coupon-strip{background:linear-gradient(135deg,var(--gold-dark),var(--gold));padding:14px 5%;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;}
+.coupon-text{font-weight:700;font-size:.92rem;color:var(--deep);text-align:center;}
+.coupon-code{background:rgba(0,0,0,.2);padding:6px 16px;border-radius:50px;font-weight:900;letter-spacing:2px;font-size:.85rem;cursor:pointer;transition:all .3s;color:var(--deep);}
+.coupon-code:hover{background:rgba(0,0,0,.35);}
+
+/* FOOTER */
+footer{background:var(--deep2);padding:80px 5% 40px;border-top:1px solid rgba(255,255,255,.06);}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:60px;}
+.footer-brand .nav-logo{display:inline-block;margin-bottom:16px;}
+.footer-desc{color:var(--text-muted);font-size:.88rem;line-height:1.7;max-width:300px;margin-bottom:24px;}
+.social-links{display:flex;gap:10px;}
+.social-link{width:38px;height:38px;border-radius:10px;background:var(--surface);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:1rem;color:var(--text-muted);transition:all .3s;}
+.social-link:hover{background:var(--gold);color:var(--deep);border-color:var(--gold);}
+.footer-heading{font-weight:700;font-size:.92rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:18px;color:var(--gold);}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-links a{color:var(--text-muted);text-decoration:none;font-size:.87rem;transition:color .3s;}
+.footer-links a:hover{color:var(--gold);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:gap;gap:16px;}
+.footer-copy{color:var(--text-muted);font-size:.82rem;}
+.footer-legal{display:flex;gap:24px;}
+.footer-legal a{color:var(--text-muted);text-decoration:none;font-size:.82rem;transition:color .3s;}
+.footer-legal a:hover{color:var(--gold);}
+
+/* BOOKING CONFIRMATION */
+.confirm-modal{display:none;}
+.confirm-modal.active{display:flex;}
+.confirm-content{text-align:center;padding:10px 0;}
+.confirm-icon{font-size:4rem;margin-bottom:16px;}
+.confirm-title{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--gold);margin-bottom:8px;}
+.confirm-msg{color:var(--text-muted);line-height:1.7;margin-bottom:24px;}
+.confirm-id{background:var(--deep2);border-radius:12px;padding:14px;font-size:.88rem;color:var(--text-muted);margin-bottom:24px;}
+.confirm-id strong{color:var(--gold);}
+
+/* TOAST */
+.toast{position:fixed;bottom:100px;right:28px;background:var(--surface);border:1px solid rgba(201,168,76,.3);border-radius:12px;padding:14px 20px;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow);z-index:3000;transform:translateY(20px) scale(.95);opacity:0;transition:all .4s;pointer-events:none;max-width:280px;}
+.toast.show{transform:none;opacity:1;}
+.toast-icon{font-size:1.2rem;}
+.toast-text{font-size:.85rem;}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:none;}}
+.reveal{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.16,1,.3,1);}
+.reveal.visible{opacity:1;transform:none;}
+
+/* MOBILE */
+@media(max-width:900px){
+  .nav-links,.nav-cta{display:none;}
+  .hamburger{display:flex;}
+  .about-grid,.payment-grid,.contact-grid{grid-template-columns:1fr;}
+  .about-images{height:300px;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .hero-stats{gap:28px;}
+  .stat-num{font-size:1.6rem;}
+  .form-row{grid-template-columns:1fr;}
+  .newsletter-inner{flex-direction:column;text-align:center;}
+  .social-login{flex-direction:column;}
+}
+@media(max-width:600px){
+  .packages-grid,.hotels-grid,.blog-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .mission-vision{grid-template-columns:1fr;}
+  .payment-methods{grid-template-columns:1fr 1fr;}
+  .hero-stats{flex-direction:row;flex-wrap:wrap;gap:20px;}
+}
+
+/* MOBILE NAV */
+.mobile-nav{position:fixed;inset:0;background:var(--deep);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;transform:translateX(100%);transition:transform .4s cubic-bezier(.16,1,.3,1);}
+.mobile-nav.open{transform:none;}
+.mobile-nav a{font-family:'Playfair Display',serif;font-size:2rem;color:var(--text);text-decoration:none;transition:color .3s;}
+.mobile-nav a:hover{color:var(--gold);}
+
+/* ACTIVE PAGE TAB */
+.package-panels .panel{display:none;}
+.package-panels .panel.active{display:grid;}
+</style>
+</head>
+<body>
+
+<!-- COUPON STRIP -->
+<div class="coupon-strip" id="couponStrip">
+  <span class="coupon-text">🎉 Special Launch Offer — Get ₹5,000 off your first booking!</span>
+  <span class="coupon-code" onclick="copyCode()" title="Click to copy">GENIE5000</span>
+  <span style="font-size:.82rem;color:rgba(10,10,20,.7);cursor:pointer;" onclick="document.getElementById('couponStrip').style.display='none'">✕ Dismiss</span>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Voya<span>Genie</span></a>
+  <ul class="nav-links">
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#hotels">Hotels</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div style="display:flex;gap:12px;align-items:center;">
+    <a href="#" class="nav-cta" onclick="openModal()">Sign In</a>
+  </div>
+  <div class="hamburger" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#destinations" onclick="toggleMobileNav()">Destinations</a>
+  <a href="#packages" onclick="toggleMobileNav()">Packages</a>
+  <a href="#hotels" onclick="toggleMobileNav()">Hotels</a>
+  <a href="#blog" onclick="toggleMobileNav()">Blog</a>
+  <a href="#about" onclick="toggleMobileNav()">About</a>
+  <a href="#contact" onclick="toggleMobileNav()">Contact</a>
+  <a href="#" onclick="openModal();toggleMobileNav();" style="color:var(--gold);">Sign In / Register</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✨ India's #1 Curated Travel Experience</div>
+    <h1 class="hero-title">
+      Discover India<br>
+      <span class="line2">Like Never Before</span>
+    </h1>
+    <p class="hero-sub">From the peaks of Himalayas to the shores of Kerala — your perfect journey begins with a single wish.</p>
+    <div class="hero-actions">
+      <a href="#packages" class="btn-primary">🗺️ Explore Packages</a>
+      <a href="#destinations" class="btn-outline">📍 View Destinations</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">50K+</div><div class="stat-label">Happy Travelers</div></div>
+      <div class="stat"><div class="stat-num">200+</div><div class="stat-label">Destinations</div></div>
+      <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Tour Packages</div></div>
+      <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">Avg. Rating</div></div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-dot"></div>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<div class="search-section" id="search">
+  <div class="search-card reveal">
+    <div class="search-tabs">
+      <button class="search-tab active" onclick="switchTab(this,'tours')">🗺️ Tours</button>
+      <button class="search-tab" onclick="switchTab(this,'hotels')">🏨 Hotels</button>
+      <button class="search-tab" onclick="switchTab(this,'flights')">✈️ Flights</button>
+    </div>
+    <div class="search-form">
+      <div class="form-group">
+        <label>Destination</label>
+        <input type="text" class="form-input" placeholder="Where to? (e.g. Goa, Rajasthan)">
+      </div>
+      <div class="form-group">
+        <label>Check-in</label>
+        <input type="date" class="form-input">
+      </div>
+      <div class="form-group">
+        <label>Check-out</label>
+        <input type="date" class="form-input">
+      </div>
+      <div class="form-group">
+        <label>Travelers</label>
+        <select class="form-input">
+          <option>1 Adult</option>
+          <option>2 Adults</option>
+          <option>2 Adults, 1 Child</option>
+          <option>Family (4+)</option>
+        </select>
+      </div>
+      <button class="search-btn" onclick="showToast('🔍 Searching best deals for you...')">🔍 Search</button>
+    </div>
+  </div>
+</div>
+
+<!-- DESTINATIONS -->
+<section id="destinations">
+  <div class="section-header reveal">
+    <span class="section-tag">Top Picks</span>
+    <h2 class="section-title">Popular <em>Destinations</em></h2>
+    <p class="section-desc">Handpicked locations across India's diverse landscape — each one a story waiting to be lived.</p>
+  </div>
+  <div class="destinations-grid reveal">
+    <div class="dest-card large" onclick="showToast('🌊 Loading Goa packages...')" style="background:linear-gradient(135deg,#1a3a5c,#0d2137);">
+      <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a3a5c 0%,#0d4a3a 100%);display:flex;align-items:center;justify-content:center;font-size:6rem;opacity:.3;position:absolute;"></div>
+      <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,100,150,.7),rgba(0,80,60,.5));"></div>
+      <div class="dest-overlay"></div>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:8rem;opacity:.15;">🌊</div>
+      <div class="dest-info">
+        <div class="dest-tag">Beach Paradise</div>
+        <div class="dest-name">Goa</div>
+        <div class="dest-count">48 packages available</div>
+      </div>
+      <div class="dest-arrow">→</div>
+    </div>
+    <div class="dest-card" onclick="showToast('🏰 Loading Rajasthan packages...')" style="background:linear-gradient(135deg,#3d1c02,#6b3f1a);">
+      <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(120,60,0,.7),rgba(80,30,0,.5));"></div>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:6rem;opacity:.2;">🏰</div>
+      <div class="dest-overlay"></div>
+      <div class="dest-info">
+        <div class="dest-tag">Royal Heritage</div>
+        <div class="dest-name">Rajasthan</div>
+        <div class="dest-count">65 packages available</div>
+      </div>
+      <div class="dest-arrow">→</div>
+    </div>
+    <div class="dest-card" onclick="showToast('🌿 Loading Kerala packages...')" style="background:linear-gradient(135deg,#0a3d0a,#1a5c1a);">
+      <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,80,0,.7),rgba(0,100,50,.5));"></div>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:6rem;opacity:.2;">🌿</div>
+      <div class="dest-overlay"></div>
+      <div class="dest-info">
+        <div class="dest-tag">God's Own Country</div>
+        <div class="dest-name">Kerala</div>
+        <div class="dest-count">53 packages available</div>
+      </div>
+      <div class="dest-arrow">→</div>
+    </div>
+    <div class="dest-card" onclick="showToast('🏔️ Loading Himachal packages...')" style="background:linear-gradient(135deg,#0a1f3d,#1a3a5c);">
+      <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,50,100,.7),rgba(50,100,150,.4));"></div>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:6rem;opacity:.2;">🏔️</div>
+      <div class="dest-overlay"></div>
+      <div class="dest-info">
+        <div class="dest-tag">Mountain Escape</div>
+        <div class="dest-name">Himachal Pradesh</div>
+        <div class="dest-count">41 packages available</div>
+      </div>
+      <div class="dest-arrow">→</div>
+    </div>
+    <div class="dest-card" onclick="showToast('🕌 Loading Agra packages...')" style="background:linear-gradient(135deg,#2d1a0a,#4a3020);">
+      <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(80,40,10,.7),rgba(120,80,30,.4));"></div>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:6rem;opacity:.2;">🕌</div>
+      <div class="dest-overlay"></div>
+      <div class="dest-info">
+        <div class="dest-tag">Iconic Heritage</div>
+        <div class="dest-name">Agra & Taj Mahal</div>
+        <div class="dest-count">29 packages available</div>
+      </div>
+      <div class="dest-arrow">→</div>
+    </div>
+    <div class="dest-card large" onclick="showToast('🌅 Loading Varanasi packages...')" style="background:linear-gradient(135deg,#1f0a2d,#3d1a0a);">
+      <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(60,10,80,.6),rgba(120,60,0,.5));"></div>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:8rem;opacity:.15;">🪔</div>
+      <div class="dest-overlay"></div>
+      <div class="dest-info">
+        <div class="dest-tag">Spiritual Journey</div>
+        <div class="dest-name">Varanasi</div>
+        <div class="dest-count">22 packages available</div>
+      </div>
+      <div class="dest-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages" style="background:var(--deep2);">
+  <div class="section-header reveal">
+    <span class="section-tag">Best Value</span>
+    <h2 class="section-title">Curated <em>Tour Packages</em></h2>
+    <p class="section-desc">Every itinerary crafted by travel experts. Every moment designed for memories that last forever.</p>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filters-bar reveal">
+    <div class="filter-group">
+      <label>Type</label>
+      <select class="filter-select" onchange="filterPackages()">
+        <option value="all">All Packages</option>
+        <option value="domestic">🇮🇳 Domestic</option>
+        <option value="international">✈️ International</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Location</label>
+      <select class="filter-select">
+        <option>All India</option>
+        <option>North India</option>
+        <option>South India</option>
+        <option>East India</option>
+        <option>West India</option>
+        <option>Northeast India</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Duration</label>
+      <select class="filter-select">
+        <option>Any Duration</option>
+        <option>2-3 Days</option>
+        <option>4-6 Days</option>
+        <option>7-10 Days</option>
+        <option>10+ Days</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Budget — <span class="price-display" id="priceDisplay">₹50,000</span></label>
+      <input type="range" class="filter-range" min="5000" max="200000" value="50000" step="5000" oninput="updatePrice(this.value)">
+    </div>
+    <div class="filter-group">
+      <label>Rating</label>
+      <select class="filter-select">
+        <option>Any Rating</option>
+        <option>4★ & above</option>
+        <option>4.5★ & above</option>
+        <option>5★ only</option>
+      </select>
+    </div>
+    <div class="filter-group" style="justify-content:flex-end;">
+      <label>&nbsp;</label>
+      <button class="search-btn" onclick="showToast('✅ Filters applied!')">Apply Filters</button>
+    </div>
+  </div>
+
+  <!-- PACKAGE TABS -->
+  <div style="display:flex;gap:12px;margin-bottom:32px;flex-wrap:wrap;">
+    <button class="search-tab active" onclick="switchPkgTab(this,'domestic')" style="background:var(--gold);color:var(--deep);padding:10px 24px;border-radius:50px;border:none;cursor:pointer;font-weight:600;">🇮🇳 Domestic</button>
+    <button class="search-tab" onclick="switchPkgTab(this,'international')" style="background:var(--surface);color:var(--text-muted);padding:10px 24px;border-radius:50px;border:none;cursor:pointer;font-weight:600;">✈️ International</button>
+    <button class="search-tab" onclick="switchPkgTab(this,'adventure')" style="background:var(--surface);color:var(--text-muted);padding:10px 24px;border-radius:50px;border:none;cursor:pointer;font-weight:600;">🧗 Adventure</button>
+    <button class="search-tab" onclick="switchPkgTab(this,'honeymoon')" style="background:var(--surface);color:var(--text-muted);padding:10px 24px;border-radius:50px;border:none;cursor:pointer;font-weight:600;">💑 Honeymoon</button>
+    <button class="search-tab" onclick="switchPkgTab(this,'family')" style="background:var(--surface);color:var(--text-muted);padding:10px 24px;border-radius:50px;border:none;cursor:pointer;font-weight:600;">👨‍👩‍👧 Family</button>
+  </div>
+
+  <div class="packages-grid reveal" id="packagesGrid">
+    <!-- Package 1 -->
+    <div class="pkg-card">
+      <div class="pkg-img-wrap">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a3a5c,#0a2a4a);display:flex;align-items:center;justify-content:center;font-size:5rem;opacity:.4;">🌊</div>
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,80,150,.6),transparent);"></div>
+        <span class="pkg-badge">Domestic</span>
+        <button class="pkg-fav" onclick="toggleFav(this)" title="Save to Wishlist">♡</button>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-location">📍 Goa, India</div>
+        <h3 class="pkg-title">Goa Beach Bliss — Sun, Sand & Sunsets</h3>
+        <div class="pkg-meta">
+          <div class="pkg-meta-item">🗓 5 Days / 4 Nights</div>
+          <div class="pkg-meta-item">⭐ 4.9 (312 reviews)</div>
+        </div>
+        <div class="pkg-itinerary">
+          <div class="pkg-itinerary-title">Itinerary Highlights</div>
+          <div class="pkg-days">
+            <span class="pkg-day">Day 1: Arrival & North Goa</span>
+            <span class="pkg-day">Day 2: Beach Hopping</span>
+            <span class="pkg-day">Day 3: Water Sports</span>
+            <span class="pkg-day">Day 4: South Goa & Palolem</span>
+            <span class="pkg-day">Day 5: Departure</span>
+          </div>
+        </div>
+        <div style="font-size:.82rem;color:var(--text-muted);margin-bottom:16px;">✅ Flights · Hotel · Breakfast · Transfers · Tour Guide</div>
+        <div class="pkg-footer">
+          <div class="pkg-price">
+            <span class="pkg-price-from">Starting from</span>
+            <span class="pkg-price-amount">₹18,999</span>
+            <span class="pkg-price-per">per person</span>
+          </div>
+          <button class="btn-primary" style="padding:10px 20px;font-size:.85rem;" onclick="openBooking('Goa Beach Bliss','₹18,999')">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Package 2 -->
+    <div class="pkg-card">
+      <div class="pkg-img-wrap">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#3d1c02,#6b3f1a);display:flex;align-items:center;justify-content:center;font-size:5rem;opacity:.4;">🏰</div>
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(120,60,0,.6),transparent);"></div>
+        <span class="pkg-badge">Domestic</span>
+        <button class="pkg-fav" onclick="toggleFav(this)" title="Save to Wishlist">♡</button>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-location">📍 Rajasthan, India</div>
+        <h3 class="pkg-title">Royal Rajasthan — Palaces & Deserts</h3>
+        <div class="pkg-meta">
+          <div class="pkg-meta-item">🗓 8 Days / 7 Nights</div>
+          <div class="pkg-meta-item">⭐ 4.8 (248 reviews)</div>
+        </div>
+        <div class="pkg-itinerary">
+          <div class="pkg-itinerary-title">Itinerary Highlights</div>
+          <div class="pkg-days">
+            <span class="pkg-day">Day 1: Jaipur Arrival</span>
+            <span class="pkg-day">Day 2: Amber Fort & Hawa Mahal</span>
+            <span class="pkg-day">Day 3: Pushkar Lake</span>
+            <span class="pkg-day">Day 4: Jodhpur Blue City</span>
+            <span class="pkg-day">Day 5: Jaisalmer Desert</span>
+            <span class="pkg-day">Day 6: Camel Safari</span>
+            <span class="pkg-day">Day 7: Udaipur Lakes</span>
+            <span class="pkg-day">Day 8: Departure</span>
+          </div>
+        </div>
+        <div style="font-size:.82rem;color:var(--text-muted);margin-bottom:16px;">✅ Heritage Hotels · Breakfast · Train · Camel Safari · Guide</div>
+        <div class="pkg-footer">
+          <div class="pkg-price">
+            <span class="pkg-price-from">Starting from</span>
+            <span class="pkg-price-amount">₹34,500</span>
+            <span class="pkg-price-per">per person</span>
+          </div>
+          <button class="btn-primary" style="padding:10px 20px;font-size:.85rem;" onclick="openBooking('Royal Rajasthan','₹34,500')">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Package 3 -->
+    <div class="pkg-card">
+      <div class="pkg-img-wrap">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#0a3d0a,#1a5c1a);display:flex;align-items:center;justify-content:center;font-size:5rem;opacity:.4;">🌿</div>
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,100,50,.6),transparent);"></div>
+        <span class="pkg-badge">Domestic</span>
+        <button class="pkg-fav" onclick="toggleFav(this)" title="Save to Wishlist">♡</button>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-location">📍 Kerala, India</div>
+        <h3 class="pkg-title">Kerala Backwaters & Ayurveda Escape</h3>
+        <div class="pkg-meta">
+          <div class="pkg-meta-item">🗓 6 Days / 5 Nights</div>
+          <div class="pkg-meta-item">⭐ 4.9 (189 reviews)</div>
+        </div>
+        <div class="pkg-itinerary">
+          <div class="pkg-itinerary-title">Itinerary Highlights</div>
+          <div class="pkg-days">
+            <span class="pkg-day">Day 1: Kochi Arrival</span>
+            <span class="pkg-day">Day 2: Munnar Tea Gardens</span>
+            <span class="pkg-day">Day 3: Thekkady Wildlife</span>
+            <span class="pkg-day">Day 4: Alleppey Houseboat</span>
+            <span class="pkg-day">Day 5: Kovalam Beach</span>
+            <span class="pkg-day">Day 6: Departure</span>
+          </div>
+        </div>
+        <div style="font-size:.82rem;color:var(--text-muted);margin-bottom:16px;">✅ Houseboat · Ayurveda Spa · Flights · Breakfast & Dinner</div>
+        <div class="pkg-footer">
+          <div class="pkg-price">
+            <span class="pkg-price-from">Starting from</span>
+            <span class="pkg-price-amount">₹26,999</span>
+            <span class="pkg-price-per">per person</span>
+          </div>
+          <button class="btn-primary" style="padding:10px 20px;font-size:.85rem;" onclick="openBooking('Kerala Backwaters','₹26,999')">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Package 4 — International -->
+    <div class="pkg-card">
+      <div class="pkg-img-wrap">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a1a5c,#0a3d5c);display:flex;align-items:center;justify-content:center;font-size:5rem;opacity:.4;">🗼</div>
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,40,120,.6),transparent);"></div>
+        <span class="pkg-badge intl">International</span>
+        <button class="pkg-fav" onclick="toggleFav(this)" title="Save to Wishlist">♡</button>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-location">📍 Bali, Indonesia</div>
+        <h3 class="pkg-title">Bali — Island of Gods & Rice Terraces</h3>
+        <div class="pkg-meta">
+          <div class="pkg-meta-item">🗓 7 Days / 6 Nights</div>
+          <div class="pkg-meta-item">⭐ 4.8 (421 reviews)</div>
+        </div>
+        <div class="pkg-itinerary">
+          <div class="pkg-itinerary-title">Itinerary Highlights</div>
+          <div class="pkg-days">
+            <span class="pkg-day">Day 1: Arrival Seminyak</span>
+            <span class="pkg-day">Day 2: Ubud Rice Terraces</span>
+            <span class="pkg-day">Day 3: Tanah Lot Temple</span>
+            <span class="pkg-day">Day 4: Mount Batur Sunrise</span>
+            <span class="pkg-day">Day 5: Nusa Penida Island</span>
+            <span class="pkg-day">Day 6: Beach & Spa Day</span>
+            <span class="pkg-day">Day 7: Departure</span>
+          </div>
+        </div>
+        <div style="font-size:.82rem;color:var(--text-muted);margin-bottom:16px;">✅ Visa · International Flights · Villa Stay · All Meals · Guide</div>
+        <div class="pkg-footer">
+          <div class="pkg-price">
+            <span class="pkg-price-from">Starting from</span>
+            <span class="pkg-price-amount">₹55,999</span>
+            <span class="pkg-price-per">per person</span>
+          </div>
+          <button class="btn-primary" style="padding:10px 20px;font-size:.85rem;" onclick="openBooking('Bali — Island of Gods','₹55,999')">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Package 5 -->
+    <div class="pkg-card">
+      <div class="pkg-img-wrap">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#0a1f3d,#1a3a5c);display:flex;align-items:center;justify-content:center;font-size:5rem;opacity:.4;">🏔️</div>
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,50,100,.6),transparent);"></div>
+        <span class="pkg-badge">Domestic</span>
+        <button class="pkg-fav" onclick="toggleFav(this)" title="Save to Wishlist">♡</button>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-location">📍 Manali–Spiti Valley, HP</div>
+        <h3 class="pkg-title">Himalayan Odyssey — Manali to Spiti</h3>
+        <div class="pkg-meta">
+          <div class="pkg-meta-item">🗓 10 Days / 9 Nights</div>
+          <div class="pkg-meta-item">⭐ 4.7 (156 reviews)</div>
+        </div>
+        <div class="pkg-itinerary">
+          <div class="pkg-itinerary-title">Itinerary Highlights</div>
+          <div class="pkg-days">
+            <span class="pkg-day">Day 1-2: Manali Arrival & Acclimatization</span>
+            <span class="pkg-day">Day 3: Rohtang Pass</span>
+            <span class="pkg-day">Day 4-5: Kaza & Key Monastery</span>
+            <span class="pkg-day">Day 6: Chandratal Lake</span>
+            <span class="pkg-day">Day 7-8: Pin Valley</span>
+            <span class="pkg-day">Day 9: Shimla</span>
+            <span class="pkg-day">Day 10: Departure</span>
+          </div>
+        </div>
+        <div style="font-size:.82rem;color:var(--text-muted);margin-bottom:16px;">✅ SUV Transport · Camping · Homestay · All Meals · Expert Guide</div>
+        <div class="pkg-footer">
+          <div class="pkg-price">
+            <span class="pkg-price-from">Starting from</span>
+            <span class="pkg-price-amount">₹28,500</span>
+            <span class="pkg-price-per">per person</span>
+          </div>
+          <button class="btn-primary" style="padding:10px 20px;font-size:.85rem;" onclick="openBooking('Himalayan Odyssey','₹28,500')">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Package 6 — International -->
+    <div class="pkg-card">
+      <div class="pkg-img-wrap">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#1f0a3d,#3d0a1a);display:flex;align-items:center;justify-content:center;font-size:5rem;opacity:.4;">🏙️</div>
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(60,0,120,.6),transparent);"></div>
+        <span class="pkg-badge intl">International</span>
+        <button class="pkg-fav" onclick="toggleFav(this)" title="Save to Wishlist">♡</button>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-location">📍 Dubai, UAE</div>
+        <h3 class="pkg-title">Dubai Luxury — Skyline, Desert & Souks</h3>
+        <div class="pkg-meta">
+          <div class="pkg-meta-item">🗓 5 Days / 4 Nights</div>
+          <div class="pkg-meta-item">⭐ 4.9 (389 reviews)</div>
+        </div>
+        <div class="pkg-itinerary">
+          <div class="pkg-itinerary-title">Itinerary Highlights</div>
+          <div class="pkg-days">
+            <span class="pkg-day">Day 1: Arrival & Downtown Dubai</span>
+            <span class="pkg-day">Day 2: Burj Khalifa & Dubai Mall</span>
+            <span class="pkg-day">Day 3: Desert Safari & BBQ Dinner</span>
+            <span class="pkg-day">Day 4: Dhow Cruise & Gold Souk</span>
+            <span class="pkg-day">Day 5: Departure</span>
+          </div>
+        </div>
+        <div style="font-size:.82rem;color:var(--text-muted);margin-bottom:16px;">✅ Visa · Flights · 5★ Hotel · Desert Safari · City Tour</div>
+        <div class="pkg-footer">
+          <div class="pkg-price">
+            <span class="pkg-price-from">Starting from</span>
+            <span class="pkg-price-amount">₹62,999</span>
+            <span class="pkg-price-per">per person</span>
+          </div>
+          <button class="btn-primary" style="padding:10px 20px;font-size:.85rem;" onclick="openBooking('Dubai Luxury','₹62,999')">Book Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:48px;">
+    <a href="#" class="btn-outline" onclick="showToast('📦 Loading 500+ packages...')">View All Packages →</a>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marqueeTrack">
+    <div style="width:280px;height:180px;background:linear-gradient(135deg,#1a3a5c,#0a2040);border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:4rem;">🌅</div>
+    <div style="width:280px;height:180px;background:linear-gradient(135deg,#3d1c02,#6b3f1a);border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:4rem;">🏰</div>
+    <div style="width:280px;height:180px;background:linear-gradient(135deg,#0a3d0a,#1a5c2a);border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:4rem;">🌿</div>
+    <div style="width:280px;height:180px;background:linear-gradient(135deg,#1f0a3d,#3d1a0a);border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:4rem;">🕌</div>
+    <div style="width:280px;height:180px;background:linear-gradient(135deg,#0a1f3d,#1a3a5c);border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:4rem;">🏔️</div>
+    <div style="width:280px;height:180px;background:linear-gradient(135deg,#2d0a0a,#5c1a1a);border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:4rem;">🌸</div>
+    <div style="width:280px;height:180px;background:linear-gradient(135deg,#0a2d2d,#1a5c5c);border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:4rem;">🏖️</div>
+    <!-- Duplicate for seamless loop -->
+    <div style="width:280px;height:180px;background:linear-gradient(135deg,#1a3a5c,#0a2040);border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:4rem;">🌅</div>
+    <div style="width:280px;height:180px;background:linear-gradient(135deg,#3d1c02,#6b3f1a);border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:4rem;">🏰</div>
+    <div style="width:280px;height:180px;background:linear-gradient(135deg,#0a3d0a,#1a5c2a);border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:4rem;">🌿</div>
+    <div style="width:280px;height:180px;background:linear-gradient(135deg,#1f0a3d,#3d1a0a);border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:4rem;">🕌</div>
+    <div style="width:280px;height:180px;background:linear-gradient(135deg,#0a1f3d,#1a3a5c);border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:4rem;">🏔️</div>
+    <div style="width:280px;height:180px;background:linear-gradient(135deg,#2d0a0a,#5c1a1a);border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:4rem;">🌸</div>
+    <div style="width:280px;height:180px;background:linear-gradient(135deg,#0a2d2d,#1a5c5c);border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:4rem;">🏖️</div>
+  </div>
+</div>
+
+<!-- HOTELS -->
+<section id="hotels">
+  <div class="section-header reveal">
+    <span class="section-tag">Hand-Picked Stays</span>
+    <h2 class="section-title">Luxury <em>Hotel Stays</em></h2>
+    <p class="section-desc">Every property vetted for comfort, charm, and exceptional hospitality across India.</p>
+  </div>
+  <div class="hotels-grid reveal">
+    <div class="hotel-card">
+      <div class="hotel-img-wrap">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#3d1c02,#6b3f1a);display:flex;align-items:center;justify-content:center;font-size:4rem;opacity:.5;">🏰</div>
+        <div style="position:absolute;inset:0;background:rgba(60,20,0,.4);"></div>
+        <div class="hotel-rating-badge">⭐ 4.9</div>
+      </div>
+      <div class="hotel-body">
+        <div class="hotel-category">🏅 Heritage Palace Hotel</div>
+        <h3 class="hotel-name">Umaid Bhawan Palace Heritage Suite</h3>
+        <div class="hotel-location">📍 Jodhpur, Rajasthan</div>
+        <div class="hotel-amenities">
+          <span class="amenity">🏊 Pool</span>
+          <span class="amenity">🧖 Spa</span>
+          <span class="amenity">🍽 Fine Dining</span>
+          <span class="amenity">🎰 Casino</span>
+          <span class="amenity">📶 WiFi</span>
+        </div>
+        <div style="font-size:.78rem;color:var(--text-muted);margin-bottom:14px;">📍 On Google Maps · 4.9 from 1,243 reviews</div>
+        <div class="hotel-footer">
+          <div class="hotel-price"><span class="amount">₹12,500</span><span class="per">/night</span></div>
+          <button class="btn-primary" style="padding:10px 20px;font-size:.83rem;" onclick="openBooking('Umaid Bhawan Suite','₹12,500/night')">Book Room</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hotel-card">
+      <div class="hotel-img-wrap">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#0a3d0a,#1a5c1a);display:flex;align-items:center;justify-content:center;font-size:4rem;opacity:.5;">🌿</div>
+        <div style="position:absolute;inset:0;background:rgba(0,50,0,.4);"></div>
+        <div class="hotel-rating-badge">⭐ 4.8</div>
+      </div>
+      <div class="hotel-body">
+        <div class="hotel-category">🌿 Eco Luxury Resort</div>
+        <h3 class="hotel-name">Vythiri Resort — Wayanad Treetop Villa</h3>
+        <div class="hotel-location">📍 Wayanad, Kerala</div>
+        <div class="hotel-amenities">
+          <span class="amenity">🌊 Infinity Pool</span>
+          <span class="amenity">🧘 Yoga</span>
+          <span class="amenity">🌿 Ayurveda</span>
+          <span class="amenity">🍃 Organic Food</span>
+        </div>
+        <div style="font-size:.78rem;color:var(--text-muted);margin-bottom:14px;">📍 On Google Maps · 4.8 from 876 reviews</div>
+        <div class="hotel-footer">
+          <div class="hotel-price"><span class="amount">₹8,200</span><span class="per">/night</span></div>
+          <button class="btn-primary" style="padding:10px 20px;font-size:.83rem;" onclick="openBooking('Vythiri Treetop Villa','₹8,200/night')">Book Room</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hotel-card">
+      <div class="hotel-img-wrap">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a3a5c,#0a2a4a);display:flex;align-items:center;justify-content:center;font-size:4rem;opacity:.5;">🌊</div>
+        <div style="position:absolute;inset:0;background:rgba(0,30,70,.4);"></div>
+        <div class="hotel-rating-badge">⭐ 4.7</div>
+      </div>
+      <div class="hotel-body">
+        <div class="hotel-category">🌊 Beachfront Resort</div>
+        <h3 class="hotel-name">Taj Fort Aguada Beach Resort, Goa</h3>
+        <div class="hotel-location">📍 Candolim Beach, Goa</div>
+        <div class="hotel-amenities">
+          <span class="amenity">🏊 Beach Pool</span>
+          <span class="amenity">🎾 Tennis</span>
+          <span class="amenity">🍹 Bar</span>
+          <span class="amenity">🛥️ Water Sports</span>
+        </div>
+        <div style="font-size:.78rem;color:var(--text-muted);margin-bottom:14px;">📍 On Google Maps · 4.7 from 2,105 reviews</div>
+        <div class="hotel-footer">
+          <div class="hotel-price"><span class="amount">₹9,800</span><span class="per">/night</span></div>
+          <button class="btn-primary" style="padding:10px 20px;font-size:.83rem;" onclick="openBooking('Taj Fort Aguada Goa','₹9,800/night')">Book Room</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section style="background:var(--deep3);">
+  <div class="section-header reveal">
+    <span class="section-tag">Why VoyaGenie</span>
+    <h2 class="section-title">The Magic is <em>In the Details</em></h2>
+    <p class="section-desc">We don't just plan trips — we craft experiences that stay with you for a lifetime.</p>
+  </div>
+  <div class="why-grid reveal">
+    <div class="why-card"><span class="why-icon">🧞</span><h3 class="why-title">AI-Powered Planning</h3><p class="why-desc">Our intelligent Genie learns your travel style and creates hyper-personalized itineraries in seconds.</p></div>
+    <div class="why-card"><span class="why-icon">💰</span><h3 class="why-title">Best Price Guarantee</h3><p class="why-desc">Found it cheaper elsewhere? We'll match it + give you an extra ₹2,000 off. No questions asked.</p></div>
+    <div class="why-card"><span class="why-icon">🛡️</span><h3 class="why-title">100% Secure Booking</h3><p class="why-desc">Bank-grade encryption, PCI-DSS compliant payments. Your data and money are always safe with us.</p></div>
+    <div class="why-card"><span class="why-icon">🕐</span><h3 class="why-title">24/7 Travel Support</h3><p class="why-desc">Our travel experts are available around the clock — before, during, and after your journey.</p></div>
+    <div class="why-card"><span class="why-icon">🏆</span><h3 class="why-title">Award-Winning Service</h3><p class="why-desc">Awarded "India's Most Trusted Travel Brand 2024" by India Travel Awards for 3 consecutive years.</p></div>
+    <div class="why-card"><span class="why-icon">🌱</span><h3 class="why-title">Sustainable Travel</h3><p class="why-desc">We offset carbon footprints and partner with local communities for responsible, eco-friendly tourism.</p></div>
+    <div class="why-card"><span class="why-icon">📱</span><h3 class="why-title">Seamless App Experience</h3><p class="why-desc">Manage your entire trip — bookings, documents, guides — from one beautifully designed mobile app.</p></div>
+    <div class="why-card"><span class="why-icon">🎁</span><h3 class="why-title">Exclusive Deals & Rewards</h3><p class="why-desc">Earn GeniePoints on every booking and redeem them for free upgrades, discounts, and priority access.</p></div>
+  </div>
+</section>
+
+<!-- PAYMENT -->
+<section class="payment-section" id="payment">
+  <div class="payment-grid">
+    <div class="reveal">
+      <span class="section-tag">Secure Checkout</span>
+      <h2 class="section-title" style="text-align:left;">Pay Your Way, <em>Safely</em></h2>
+      <p style="color:var(--text-muted);line-height:1.7;margin-bottom:20px;">We support all major Indian and international payment methods with end-to-end encryption.</p>
+      <div class="payment-methods">
+        <div class="payment-method"><span class="payment-icon">📱</span><div class="payment-name">UPI</div></div>
+        <div class="payment-method"><span class="payment-icon">💳</span><div class="payment-name">Credit Card</div></div>
+        <div class="payment-method"><span class="payment-icon">🏧</span><div class="payment-name">Debit Card</div></div>
+        <div class="payment-method"><span class="payment-icon">🏦</span><div class="payment-name">Net Banking</div></div>
+        <div class="payment-method"><span class="payment-icon">📲</span><div class="payment-name">Wallets</div></div>
+        <div class="payment-method"><span class="payment-icon">📅</span><div class="payment-name">EMI Options</div></div>
+      </div>
+      <div class="security-badges">
+        <div class="sec-badge">🔒 SSL Secured</div>
+        <div class="sec-badge">✅ PCI DSS</div>
+        <div class="sec-badge">🛡️ RBI Compliant</div>
+        <div class="sec-badge">🔐 256-bit Encrypted</div>
+      </div>
+    </div>
+    <div class="reveal" style="background:var(--surface);border-radius:24px;padding:40px;border:1px solid rgba(201,168,76,.15);">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:24px;">Complete Your Booking</h3>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <input type="text" class="form-input" placeholder="Full Name">
+        <input type="email" class="form-input" placeholder="Email Address">
+        <input type="tel" class="form-input" placeholder="Phone Number">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <input type="text" class="form-input" placeholder="Card / UPI ID">
+          <input type="text" class="form-input" placeholder="Amount">
+        </div>
+        <select class="form-input">
+          <option>Select Payment Method</option>
+          <option>UPI (GPay, PhonePe, Paytm)</option>
+          <option>Credit / Debit Card</option>
+          <option>Net Banking</option>
+          <option>EMI</option>
+        </select>
+        <button class="btn-primary" style="width:100%;justify-content:center;" onclick="showConfirmation()">🔒 Pay Securely & Confirm Booking</button>
+        <p style="font-size:.75rem;color:var(--text-muted);text-align:center;">Your payment is 100% secure and encrypted. You will receive a confirmation email immediately.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="section-header reveal">
+    <span class="section-tag">Real Stories</span>
+    <h2 class="section-title">Travelers <em>Love Us</em></h2>
+    <p class="section-desc">Over 50,000 happy travelers and counting. Read what they have to say about their VoyaGenie experiences.</p>
+  </div>
+  <div class="testimonials-grid reveal">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"VoyaGenie made our Rajasthan honeymoon absolutely magical. Every detail was perfect — the heritage hotels, the camel safari at sunset, the private dinners under the stars. Pure perfection."</p>
+      <div class="testi-author"><div class="testi-avatar">👩</div><div><div class="testi-name">Priya & Arjun Sharma</div><div class="testi-trip">Rajasthan Honeymoon Package · Dec 2024</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Booked the Himachal family trip and it exceeded all expectations! The kids are still talking about the snow in Manali. The team was available 24/7 and handled everything flawlessly."</p>
+      <div class="testi-author"><div class="testi-avatar">👨</div><div><div class="testi-name">Rajesh Menon</div><div class="testi-trip">Himalayan Family Package · Jan 2025</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The Kerala backwaters houseboat was a dream. VoyaGenie's AI trip planner understood exactly what we wanted — peaceful, nature-focused, and utterly luxurious. Will definitely book again!"</p>
+      <div class="testi-author"><div class="testi-avatar">👩</div><div><div class="testi-name">Sneha Iyer</div><div class="testi-trip">Kerala Escape Package · Nov 2024</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog" style="background:var(--deep2);">
+  <div class="section-header reveal">
+    <span class="section-tag">Travel Wisdom</span>
+    <h2 class="section-title">Stories & <em>Travel Guides</em></h2>
+    <p class="section-desc">Expert tips, destination guides, and inspiring stories to fuel your wanderlust — and boost your travel IQ.</p>
+  </div>
+  <div class="blog-grid reveal">
+    <div class="blog-card">
+      <div style="height:200px;background:linear-gradient(135deg,#1a3a5c,#0a2040);display:flex;align-items:center;justify-content:center;font-size:4rem;">🏔️</div>
+      <div class="blog-body">
+        <div class="blog-tag">Destination Guide</div>
+        <h3 class="blog-title">The Ultimate Spiti Valley Guide: When to Go, What to Pack & Hidden Gems</h3>
+        <p class="blog-excerpt">Everything you need to know before visiting the cold desert of Himachal Pradesh — from visa requirements to the best monasteries no tourist knows about.</p>
+        <div class="blog-meta"><span>📅 March 28, 2025</span><a href="#" class="read-more">Read More →</a></div>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div style="height:200px;background:linear-gradient(135deg,#3d1c02,#6b3f1a);display:flex;align-items:center;justify-content:center;font-size:4rem;">🏰</div>
+      <div class="blog-body">
+        <div class="blog-tag">Travel Tips</div>
+        <h3 class="blog-title">10 Royal Experiences in Rajasthan That Will Make You Feel Like Maharaja</h3>
+        <p class="blog-excerpt">From dining in palace restaurants to elephant rides at sunrise, these are the experiences that separate ordinary trips from legendary ones.</p>
+        <div class="blog-meta"><span>📅 March 15, 2025</span><a href="#" class="read-more">Read More →</a></div>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div style="height:200px;background:linear-gradient(135deg,#0a3d0a,#1a5c2a);display:flex;align-items:center;justify-content:center;font-size:4rem;">🌿</div>
+      <div class="blog-body">
+        <div class="blog-tag">Budget Travel</div>
+        <h3 class="blog-title">Kerala Under ₹20,000 — Yes, It's Possible and Absolutely Spectacular</h3>
+        <p class="blog-excerpt">We break down exactly how to experience God's Own Country on a shoestring budget without missing any of the magic — backwaters, beaches, or spice gardens.</p>
+        <div class="blog-meta"><span>📅 March 5, 2025</span><a href="#" class="read-more">Read More →</a></div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:48px;">
+    <a href="#" class="btn-outline">View All Articles →</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-images reveal">
+      <div style="position:absolute;width:75%;height:380px;background:linear-gradient(135deg,#1a3a5c,#0a2040);border-radius:var(--radius);top:0;left:0;display:flex;align-items:center;justify-content:center;font-size:8rem;opacity:.5;">✈️</div>
+      <div style="position:absolute;width:60%;height:260px;background:linear-gradient(135deg,#3d1c02,#6b3f1a);border-radius:var(--radius);bottom:0;right:0;border:4px solid var(--deep);display:flex;align-items:center;justify-content:center;font-size:6rem;opacity:.5;">🌏</div>
+      <div class="about-badge"><div class="about-badge-num">7+</div><div class="about-badge-text">Years of Magic</div></div>
+    </div>
+    <div class="about-content reveal">
+      <div class="section-header">
+        <span class="section-tag">Our Story</span>
+        <h2 class="section-title">Born from a <em>Love for India</em></h2>
+        <p class="section-desc">VoyaGenie was founded in 2018 by a group of passionate travelers who believed that every Indian deserved to experience the breathtaking diversity of their own country — and the world beyond — without the stress of planning.</p>
+      </div>
+      <div class="mission-vision">
+        <div class="mv-card"><div class="mv-icon">🎯</div><div class="mv-title">Our Mission</div><div class="mv-text">To make extraordinary travel accessible, affordable, and effortlessly plannable for every Indian family and traveler.</div></div>
+        <div class="mv-card"><div class="mv-icon">🌟</div><div class="mv-title">Our Vision</div><div class="mv-text">To be the most loved and trusted travel companion for every Indian's journey — domestic or international.</div></div>
+      </div>
+      <button class="btn-primary" onclick="showToast('📖 Opening our full story...')">Read Our Full Story →</button>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section" style="padding:80px 5%;">
+  <div class="newsletter-inner reveal">
+    <div class="newsletter-text">
+      <h2>Get Exclusive Deals <em style="color:var(--gold);font-style:italic;">First</em> 🎁</h2>
+      <p>Join 1,00,000+ travelers who receive VoyaGenie's weekly deals, travel tips, and hidden gem discoveries.</p>
+    </div>
+    <div class="newsletter-form">
+      <input type="email" class="newsletter-input" placeholder="Enter your email address">
+      <button class="btn-primary" onclick="showToast('🎉 You\'re subscribed! Watch your inbox.')">Subscribe Free</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:var(--deep2);">
+  <div class="section-header reveal">
+    <span class="section-tag">Get In Touch</span>
+    <h2 class="section-title">We're Here to <em>Help</em></h2>
+    <p class="section-desc">Have a question, need a custom package, or just want travel inspiration? Our team is always ready.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div><div class="contact-label">Phone</div><div class="contact-value">+91 98765 43210</div><div style="font-size:.82rem;color:var(--text-muted);">Mon–Sun, 9AM–9PM IST</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <div><div class="contact-label">Email</div><div class="contact-value">hello@voyagenie.in</div><div style="font-size:.82rem;color:var(--text-muted);">Response within 2 hours</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">💬</div>
+        <div><div class="contact-label">WhatsApp Support</div><div class="contact-value">+91 98765 43210</div><div style="font-size:.82rem;color:var(--text-muted);">Chat with our travel experts</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🏢</div>
+        <div><div class="contact-label">Head Office</div><div class="contact-value">VoyaGenie Travel Pvt. Ltd.</div><div style="font-size:.82rem;color:var(--text-muted);">12th Floor, Prestige Tower, MG Road<br>Bengaluru, Karnataka 560001</div></div>
+      </div>
+      <div style="background:rgba(46,206,194,.08);border:1px solid rgba(46,206,194,.2);border-radius:14px;padding:20px;margin-top:8px;">
+        <div style="font-size:.82rem;color:var(--teal);font-weight:600;margin-bottom:8px;">🔴 Live Chat Available Now</div>
+        <p style="font-size:.85rem;color:var(--text-muted);">Click the chat bubble at the bottom right — our Genie AI is ready to plan your perfect trip!</p>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <h3>Send Us a Message</h3>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="form-row">
+          <input type="text" class="contact-input" placeholder="Your Name">
+          <input type="email" class="contact-input" placeholder="Email Address">
+        </div>
+        <input type="text" class="contact-input" placeholder="Subject (e.g. Custom Tour Package for Family of 4)">
+        <textarea class="contact-input" placeholder="Tell us about your dream trip — destinations, dates, budget, special requests..."></textarea>
+        <button class="btn-primary" style="justify-content:center;" onclick="showToast('✉️ Message sent! We\'ll reply within 2 hours.')">Send Message 🚀</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">Voya<span>Genie</span></a>
+      <p class="footer-desc">India's most magical travel experience platform. From the Himalayas to the backwaters, we make every journey unforgettable. ✨</p>
+      <div class="social-links">
+        <a href="#" class="social-link" title="Facebook">📘</a>
+        <a href="#" class="social-link" title="Instagram">📸</a>
+        <a href="#" class="social-link" title="Twitter / X">🐦</a>
+        <a href="#" class="social-link" title="YouTube">▶️</a>
+        <a href="#" class="social-link" title="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-heading">Destinations</div>
+      <ul class="footer-links">
+        <li><a href="#">Goa Beaches</a></li>
+        <li><a href="#">Rajasthan Heritage</a></li>
+        <li><a href="#">Kerala Backwaters</a></li>
+        <li><a href="#">Himachal Hills</a></li>
+        <li><a href="#">Tamil Nadu Temples</a></li>
+        <li><a href="#">Northeast India</a></li>
+        <li><a href="#">International</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="#packages">Tour Packages</a></li>
+        <li><a href="#hotels">Hotel Booking</a></li>
+        <li><a href="#blog">Travel Blog</a></li>
+        <li><a href="#about">About VoyaGenie</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="#" onclick="openModal()">My Account</a></li>
+        <li><a href="#" onclick="showToast('📦 Loading your bookings...')">Booking History</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Support</div>
+      <ul class="footer-links">
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">Cancellation Policy</a></li>
+        <li><a href="#">Travel Insurance</a></li>
+        <li><a href="#">Visa Assistance</a></li>
+        <li><a href="#">Corporate Travel</a></li>
+        <li><a href="#">Affiliate Program</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 VoyaGenie Travel Pvt. Ltd. | CIN: U63090KA2018PTC123456 | IATA Accredited | GST: 29AABCV1234M1Z5</div>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Cookie Policy</a>
+      <a href="#">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-logo">VoyaGenie</div>
+    <div class="modal-subtitle">Your magical travel journey awaits</div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchModalTab(this,'login')">Sign In</button>
+      <button class="modal-tab" onclick="switchModalTab(this,'signup')">Create Account</button>
+    </div>
+    <div id="loginForm" class="modal-form">
+      <input type="email" class="modal-input" placeholder="Email Address">
+      <input type="password" class="modal-input" placeholder="Password">
+      <div style="display:flex;justify-content:flex-end;"><a href="#" style="font-size:.8rem;color:var(--gold);">Forgot password?</a></div>
+      <button class="modal-btn" onclick="loginSuccess()">Sign In to VoyaGenie</button>
+      <div class="modal-divider">or continue with</div>
+      <div class="social-login">
+        <button class="social-btn" onclick="showToast('🔑 Google sign-in connecting...')">🔵 Google</button>
+        <button class="social-btn" onclick="showToast('📱 Phone OTP sent!')">📲 Mobile OTP</button>
+      </div>
+    </div>
+    <div id="signupForm" class="modal-form" style="display:none;">
+      <input type="text" class="modal-input" placeholder="Full Name">
+      <input type="email" class="modal-input" placeholder="Email Address">
+      <input type="tel" class="modal-input" placeholder="Phone Number">
+      <input type="password" class="modal-input" placeholder="Create Password">
+      <button class="modal-btn" onclick="signupSuccess()">Create My Account 🎉</button>
+      <div class="modal-divider">or sign up with</div>
+      <div class="social-login">
+        <button class="social-btn" onclick="showToast('🔵 Google sign-up connecting...')">🔵 Google</button>
+        <button class="social-btn" onclick="showToast('📱 OTP sent to your number!')">📲 Mobile OTP</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay confirm-modal" id="bookingModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeBookingModal()">✕</button>
+    <div class="confirm-content">
+      <div class="confirm-icon">🗺️</div>
+      <div class="confirm-title" id="bookingTitle">Book Your Package</div>
+      <div style="background:var(--deep2);border-radius:12px;padding:16px;margin-bottom:20px;text-align:left;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="color:var(--text-muted);font-size:.85rem;">Package</span><span id="bookingPackageName" style="font-weight:600;font-size:.85rem;"></span></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="color:var(--text-muted);font-size:.85rem;">Price</span><span id="bookingPackagePrice" style="color:var(--gold);font-weight:700;"></span></div>
+        <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);font-size:.85rem;">Discount</span><span style="color:var(--teal);font-weight:600;">GENIE5000 → −₹5,000</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:20px;">
+        <input type="text" class="modal-input" placeholder="Your Name">
+        <input type="email" class="modal-input" placeholder="Email for Confirmation">
+        <input type="tel" class="modal-input" placeholder="Mobile Number">
+        <select class="modal-input">
+          <option>Select Travel Date</option>
+          <option>April 2025</option><option>May 2025</option><option>June 2025</option>
+          <option>July 2025</option><option>August 2025</option><option>September 2025</option>
+        </select>
+        <select class="modal-input">
+          <option>Payment Method</option>
+          <option>UPI (GPay / PhonePe)</option>
+          <option>Credit / Debit Card</option>
+          <option>Net Banking</option>
+          <option>EMI (0% for 3 months)</option>
+        </select>
+      </div>
+      <button class="modal-btn" onclick="showConfirmation()">🔒 Confirm & Pay Securely</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRMATION MODAL -->
+<div class="modal-overlay confirm-modal" id="confirmModal">
+  <div class="modal">
+    <div class="confirm-content">
+      <div class="confirm-icon">🎉</div>
+      <div class="confirm-title">Booking Confirmed!</div>
+      <div class="confirm-msg">Your magical journey has been booked! Check your email for the full itinerary, hotel vouchers, and travel documents.</div>
+      <div class="confirm-id">Booking ID: <strong id="confirmId"></strong></div>
+      <button class="modal-btn" onclick="closeAllModals()">✨ Start Planning Your Next Trip</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHATBOT -->
+<div class="chat-bubble">
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+      <div class="chat-avatar">🧞</div>
+      <div class="chat-header-info">
+        <div class="chat-header-name">Genie AI Assistant</div>
+        <div class="chat-header-status">● Online — Ready to plan your trip!</div>
+      </div>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg bot">👋 Namaste! I'm Genie, your personal travel assistant! Ask me anything — destinations, packages, hotels, visa info, or let me plan your dream trip!</div>
+      <div class="chat-msg bot">🌟 Try: "Plan a 5-day trip to Goa for 2 people under ₹30,000"</div>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" class="chat-input" id="chatInput" placeholder="Ask Genie anything..." onkeypress="chatEnter(event)">
+      <button class="chat-send" onclick="sendChat()">→</button>
+    </div>
+  </div>
+  <button class="chat-btn" onclick="toggleChat()" title="Chat with Genie AI">🧞<span class="chat-dot"></span></button>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toastIcon">✅</span>
+  <span class="toast-text" id="toastText"></span>
+</div>
+
+<script>
+// PARTICLES
+(function(){
+  const c=document.getElementById('particles');
+  for(let i=0;i<50;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    p.style.cssText=`left:${Math.random()*100}%;animation-duration:${8+Math.random()*12}s;animation-delay:${Math.random()*10}s;width:${1+Math.random()*3}px;height:${1+Math.random()*3}px;`;
+    c.appendChild(p);
+  }
+})();
+
+// NAV SCROLL
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60);
+});
+
+// REVEAL ON SCROLL
+const observer=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// MOBILE NAV
+function toggleMobileNav(){document.getElementById('mobileNav').classList.toggle('open');}
+
+// TABS
+function switchTab(el,type){document.querySelectorAll('.search-tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');}
+function switchPkgTab(el,type){
+  document.querySelectorAll('[onclick^="switchPkgTab"]').forEach(t=>{t.style.background='var(--surface)';t.style.color='var(--text-muted)';});
+  el.style.background='var(--gold)';el.style.color='var(--deep)';
+  showToast('🔄 Loading '+type+' packages...');
+}
+
+// PRICE FILTER
+function updatePrice(v){
+  const num=parseInt(v);
+  document.getElementById('priceDisplay').textContent='₹'+(num>=100000?'1,00,000+':num.toLocaleString('en-IN'));
+}
+function filterPackages(){showToast('🔍 Applying filters...');}
+
+// MODAL
+function openModal(){document.getElementById('loginModal').classList.add('active');}
+function closeModal(){document.getElementById('loginModal').classList.remove('active');}
+function switchModalTab(el,type){
+  document.querySelectorAll('.modal-tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');
+  document.getElementById('loginForm').style.display=type==='login'?'flex':'none';
+  document.getElementById('signupForm').style.display=type==='signup'?'flex':'none';
+}
+function loginSuccess(){closeModal();showToast('🎉 Welcome back! You\'re signed in.');}
+function signupSuccess(){closeModal();showToast('🌟 Account created! Welcome to VoyaGenie!');}
+
+// BOOKING
+function openBooking(name,price){
+  document.getElementById('bookingPackageName').textContent=name;
+  document.getElementById('bookingPackagePrice').textContent=price;
+  document.getElementById('bookingModal').classList.add('active');
+}
+function closeBookingModal(){document.getElementById('bookingModal').classList.remove('active');}
+function closeAllModals(){document.querySelectorAll('.modal-overlay').forEach(m=>m.classList.remove('active'));}
+function showConfirmation(){
+  document.getElementById('bookingModal').classList.remove('active');
+  document.getElementById('confirmId').textContent='VG-'+Math.random().toString(36).substring(2,8).toUpperCase()+'-2025';
+  document.getElementById('confirmModal').classList.add('active');
+}
+
+// WISHLIST
+function toggleFav(btn){
+  btn.classList.toggle('active');
+  btn.textContent=btn.classList.contains('active')?'♥':'♡';
+  showToast(btn.classList.contains('active')?'❤️ Added to Wishlist!':'💔 Removed from Wishlist');
+}
+
+// CHATBOT
+const responses=[
+  "Great choice! I can suggest the perfect itinerary for that. What's your approximate budget per person?",
+  "For that destination, the best time to visit is October–March when the weather is ideal. Would you like me to check available packages?",
+  "I found 12 packages matching your criteria! The most popular is a 7-night luxury package starting at ₹38,999 per person. Want details?",
+  "Absolutely! I can customize any package to your exact preferences. Just tell me your priorities — adventure, luxury, culture, or relaxation?",
+  "Your visa for that destination can be processed in 3–5 working days. VoyaGenie provides full visa assistance — want me to initiate that?",
+  "We have amazing deals right now! Use code GENIE5000 for ₹5,000 off your first booking. Want to see today's best offers?",
+];
+let rIdx=0;
+function sendChat(){
+  const inp=document.getElementById('chatInput');
+  const msgs=document.getElementById('chatMessages');
+  if(!inp.value.trim())return;
+  msgs.innerHTML+=`<div class="chat-msg user">${inp.value}</div>`;
+  inp.value='';
+  msgs.scrollTop=msgs.scrollHeight;
+  setTimeout(()=>{
+    msgs.innerHTML+=`<div class="chat-msg bot">${responses[rIdx%responses.length]}</div>`;
+    rIdx++;msgs.scrollTop=msgs.scrollHeight;
+  },800);
+}
+function chatEnter(e){if(e.key==='Enter')sendChat();}
+function toggleChat(){document.getElementById('chatWindow').classList.toggle('open');}
+
+// TOAST
+function showToast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toastText').textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// COUPON COPY
+function copyCode(){
+  navigator.clipboard?.writeText('GENIE5000').catch(()=>{});
+  showToast('📋 Coupon code GENIE5000 copied!');
+}
+
+// CLOSE MODALS ON OVERLAY CLICK
+document.querySelectorAll('.modal-overlay').forEach(overlay=>{
+  overlay.addEventListener('click',function(e){if(e.target===this)this.classList.remove('active');});
+});
+</script>
+</body>
+</html>
